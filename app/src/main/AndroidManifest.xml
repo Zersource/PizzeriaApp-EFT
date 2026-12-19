@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Permiso propio: otra aplicacion debe pedirlo para leer los pedidos. -->
+    <permission
+        android:name="com.example.pizzeriaapp.permission.LEER_PEDIDOS"
+        android:description="@string/permiso_pedidos_descripcion"
+        android:label="@string/permiso_pedidos"
+        android:protectionLevel="dangerous" />
+
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Sin INTERNET la app no tiene acceso a la red y el receptor no detecta el Wi-Fi. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:name=".PizzeriaApplication"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.PizzeriaApp">
+
+        <!-- Pantalla de acceso: es la que abre el icono de la app. -->
+        <activity
+            android:name=".actividades.LoginActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".actividades.MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".actividades.HistorialActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Se abre tambien desde un enlace externo: pizzeria://pedido/P-001 -->
+        <activity
+            android:name=".actividades.PedidosActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:host="pedido"
+                    android:scheme="pizzeria" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".actividades.NuevoPedidoActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".actividades.ClientesActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".actividades.RepartidoresActivity"
+            android:exported="false" />
+        <activity
+            android:name=".actividades.ProductosActivity"
+            android:exported="false" />
+
+        <service
+            android:name=".servicios.SeguimientoPedidoService"
+            android:exported="false"
+            android:foregroundServiceType="shortService" />
+
+        <provider
+            android:name=".proveedor.PedidosProvider"
+            android:authorities="com.example.pizzeriaapp.provider"
+            android:exported="true"
+            android:readPermission="com.example.pizzeriaapp.permission.LEER_PEDIDOS" />
+    </application>
+
+</manifest>

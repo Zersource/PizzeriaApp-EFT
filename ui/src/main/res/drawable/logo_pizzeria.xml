@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logotipo de Mascar Pizza: una porcion sonriente (ojos y boca en media luna). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="112dp"
+    android:height="112dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <path android:fillColor="#B8321F" android:pathData="M14,24 L86,24 L50,80 Z" />
+    <path android:fillColor="#FFD23F" android:pathData="M18,26 L82,26 L52,75 Q50,78 48,75 Z" />
+    <path android:fillColor="#E04A2E" android:pathData="M34.8,42.5 A5.2,5.2 0 0 1 45.2,42.5 A5.2,1.7 0 0 0 34.8,42.5 Z" />
+    <path android:fillColor="#E04A2E" android:pathData="M54.8,43.5 A5.2,5.2 0 0 1 65.2,43.5 A5.2,1.7 0 0 0 54.8,43.5 Z" />
+    <path android:fillColor="#E04A2E" android:pathData="M43.5,52 A6.5,5.2 0 0 0 56.5,52 A6.5,1.7 0 0 1 43.5,52 Z" />
+    <path android:fillColor="#C98524" android:pathData="M10,24 Q50,6 90,24 L86,34 Q50,19 14,34 Z" />
+    <path android:fillColor="#EDB04A" android:pathData="M12,24.5 Q50,9 88,24.5 L86.5,28 Q50,13.500 13.500,28 Z" />
+</vector>

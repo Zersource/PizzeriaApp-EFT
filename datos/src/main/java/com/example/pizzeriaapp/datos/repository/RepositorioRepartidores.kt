@@ -1,0 +1,8 @@
+package com.example.pizzeriaapp.datos.repository
+
+import com.example.pizzeriaapp.datos.model.Repartidor
+
+// Contrato de consulta de los repartidores.
+interface RepositorioRepartidores {
+    suspend fun obtenerTodos(): List<Repartidor>
+}

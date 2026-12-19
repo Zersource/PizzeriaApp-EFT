@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icono monocromo de las notificaciones: silueta de la porcion con la corteza. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group
+        android:scaleX="0.24"
+        android:scaleY="0.24"
+        android:translateX="0"
+        android:translateY="3">
+        <path android:fillColor="#FFFFFFFF" android:pathData="M14,24 L86,24 L50,80 Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M10,24 Q50,6 90,24 L86,34 Q50,19 14,34 Z" />
+    </group>
+</vector>

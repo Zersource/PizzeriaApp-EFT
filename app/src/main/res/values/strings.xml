@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Mascar Pizza</string>
+    <string name="permiso_pedidos">Leer pedidos de la pizzeria</string>
+    <string name="permiso_pedidos_descripcion">Permite a la aplicacion consultar la lista de pedidos.</string>
+</resources>
