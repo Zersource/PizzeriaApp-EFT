@@ -5,6 +5,7 @@ import com.example.pizzeriaapp.utilidades.Fecha
 // Pedido: cliente, productos (un elemento por unidad), fecha, datos de entrega, tamano, ingredientes extra y estado.
 // Es inmutable: cualquier cambio entrega una copia nueva.
 
+// Pedido: cliente, productos, tamano, extras, direccion, preferencias, estado y repartidor. Es inmutable: cada cambio devuelve un pedido nuevo.
 class Pedido(
     val id: String,
     val cliente: Cliente,
@@ -41,6 +42,7 @@ class Pedido(
         return copiar(estado = nuevo, repartidor = asignado)
     }
 
+    // Pasa el pedido a cancelado; falla si ya fue entregado o cancelado (solo se cancela en preparacion o en camino).
     fun cancelar(): Pedido {
         require(estado.puedeCancelarse) { "El pedido $id ya no se puede cancelar (${estado.etiqueta})." }
         return copiar(estado = EstadoPedido.CANCELADO)
@@ -54,8 +56,10 @@ class Pedido(
         return copiar(direccion = direccion, preferencias = preferencias, tamano = tamano, extras = extras)
     }
 
+    // Devuelve el pedido con los datos actualizados del cliente.
     fun conCliente(nuevo: Cliente): Pedido = copiar(cliente = nuevo)
 
+    // Copia el pedido cambiando solo los campos indicados.
     private fun copiar(
         cliente: Cliente = this.cliente,
         direccion: String = this.direccion,

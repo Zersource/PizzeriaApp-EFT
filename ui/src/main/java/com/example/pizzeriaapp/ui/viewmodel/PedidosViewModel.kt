@@ -62,6 +62,7 @@ class PedidosViewModel(
         }
     }
 
+    // Carga los pedidos con indicador de progreso.
     fun cargar(mensaje: String = Pantalla.PEDIDOS.mensajeCarga) {
         if (cargando) return
         ejecutarConProgreso(mensaje, pantallaCompleta = true) {
@@ -72,16 +73,19 @@ class PedidosViewModel(
         }
     }
 
+    // Filtra la lista por texto (cliente, numero o producto).
     fun buscar(texto: String) {
         filtro = filtro.copy(texto = texto)
         publicar(actuales)
     }
 
+    // Filtra la lista por estado (null = todos).
     fun filtrarPorEstado(estado: EstadoPedido?) {
         filtro = filtro.copy(estado = estado)
         publicar(actuales)
     }
 
+    // Cambia el orden de la lista.
     fun ordenar(orden: OrdenPedidos) {
         filtro = filtro.copy(orden = orden)
         publicar(actuales)
@@ -150,6 +154,7 @@ class PedidosViewModel(
         )
     }
 
+    // Guarda los cambios de un pedido en preparacion, validando la direccion.
     fun editarPedido(id: String, direccion: String, preferencias: String, tamano: TamanoPizza, extras: List<String>) {
         if (cargando) return
         if (!esPersonal) {
@@ -172,6 +177,7 @@ class PedidosViewModel(
         }
     }
 
+    // Elimina un pedido (solo el personal; no si va en camino).
     fun eliminar(id: String) {
         if (cargando) return
         if (!esPersonal) {
@@ -186,6 +192,7 @@ class PedidosViewModel(
         }
     }
 
+    // Avanza el pedido al siguiente estado y pide iniciar su seguimiento con notificaciones.
     fun avanzar(id: String) {
         if (cargando) return
         if (!esPersonal) {
@@ -203,6 +210,7 @@ class PedidosViewModel(
         }
     }
 
+    // Cancela un pedido que aun no se entrego (solo el personal).
     fun cancelar(id: String) {
         if (cargando) return
         if (!esPersonal) {
@@ -217,16 +225,20 @@ class PedidosViewModel(
         }
     }
 
+    // Texto del pedido listo para compartir con otra aplicacion.
     fun textoParaCompartir(id: String): String? = actuales.find { it.id == id }?.let(::textoCompartir)
 
+    // La actividad ya inicio el seguimiento; se limpia para no repetirlo.
     fun seguimientoIniciado() {
         _porSeguir.value = null
     }
 
+    // La actividad ya atendio el pedido recien creado; se limpia para no repetirlo.
     fun creacionAtendida() {
         _creado.value = null
     }
 
+    // Un pedido es visible para todo el personal y, para un cliente, solo si es suyo.
     private fun visible(pedido: Pedido): Boolean {
         val cuenta = sesion.cuenta
         return when (cuenta?.rol) {
@@ -236,6 +248,7 @@ class PedidosViewModel(
         }
     }
 
+    // Solo el personal puede editar y solo mientras el pedido se prepara.
     private fun puedeEditar(pedido: Pedido) = esPersonal && pedido.estado == EstadoPedido.EN_PREPARACION
 
     // Convierte los objetos del modelo en textos para la vista.
@@ -274,6 +287,7 @@ class PedidosViewModel(
         )
     }
 
+    // Texto con tamano, extras, direccion, repartidor y preferencias de un pedido.
     private fun detalle(pedido: Pedido): String {
         val lineas = mutableListOf(
             "${pedido.id} - ${pedido.productos.size} producto(s) - ${pedido.fecha}",

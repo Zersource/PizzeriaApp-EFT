@@ -22,6 +22,7 @@ class RegistroViewModel(
 
     private var todos: List<Cliente> = emptyList()
 
+    // Carga los clientes con indicador de progreso.
     fun cargar() {
         if (cargando) return
         ejecutarConProgreso(Pantalla.CLIENTES.mensajeCarga, pantallaCompleta = true) {
@@ -31,6 +32,7 @@ class RegistroViewModel(
         }
     }
 
+    // Valida los datos y agrega un cliente nuevo; avisa si ya existe uno con el mismo nombre y correo.
     fun registrarCliente(nombre: String, correo: String, telefono: String, direccion: String, preferencias: String) {
         if (cargando) return
         when (val resultado = crearCliente(nombre, correo, telefono, direccion.trim(), preferencias.trim())) {
@@ -95,22 +97,28 @@ class RegistroViewModel(
         }
     }
 
+    // Filtra los clientes por texto, conservando el orden actual.
     fun buscar(texto: String) = cambiarFiltro(texto, _estado.value?.orden ?: OrdenClientes.NOMBRE_AZ)
 
+    // Cambia el orden, conservando el texto de busqueda.
     fun ordenar(orden: OrdenClientes) = cambiarFiltro(_estado.value?.texto ?: "", orden)
 
+    // Aplica el texto y el orden a la lista de clientes.
     private fun cambiarFiltro(texto: String, orden: OrdenClientes) {
         _estado.value = ClientesUiState(emptyList(), todos.size, texto, orden)
         publicar()
     }
 
+    // Busca en la lista completa el cliente que corresponde a la tarjeta mostrada.
     private fun buscar(ui: ClienteUi): Cliente? = todos.find { it.nombre == ui.nombre && it.correo == ui.correo }
 
+    // Vuelve a leer los clientes del repositorio y actualiza la pantalla.
     private suspend fun refrescar() {
         todos = clientes.obtenerActuales()
         publicar()
     }
 
+    // Publica a la vista la lista filtrada y ordenada.
     private fun publicar() {
         val actual = _estado.value ?: ClientesUiState()
         _estado.value = actual.copy(

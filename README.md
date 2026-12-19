@@ -36,14 +36,29 @@ La pregunta de seguridad de ambas cuentas es "Cual es tu pizza favorita?".
 
 ## Estructura
 
-- `utilidades`: validaciones, seguridad, fechas y formato.
+- `utilidades`: validaciones, seguridad, fechas, formato y `Resultado`/`intentar` para manejar errores.
 - `datos`: modelo, repositorios, autenticacion y persistencia.
 - `ui`: ViewModel (MVVM con LiveData), pantallas Compose y tema.
 - `app`: actividades, servicio de seguimiento, notificaciones, proveedor y receptor.
 
+```
+Pantalla Compose (ui) -> ViewModel (ui) -> Repositorio / ServicioAuth (datos) -> Almacen (archivo privado)
+                                                  ^
+                          ContenedorDatos: unico punto donde se crean y se comparten
+```
+
+Las capas dependen en un solo sentido: la interfaz no conoce el archivo ni los repositorios concretos, y las
+pruebas usan un almacen en memoria. El modulo `app` conecta todo con Android.
+
 ## Alcance y limites
 
 - No hay servidor: el acceso y los datos son locales en el dispositivo.
-- La recuperacion de contrasena usa una pregunta de seguridad, no un correo.
-- La entrega se simula con esperas cortas para poder ver las notificaciones.
+- La recuperacion de contrasena usa una pregunta de seguridad, no un correo, y no revela si un usuario existe.
+- Los intentos fallidos y el bloqueo de 30 segundos viven en memoria: se reinician al cerrar la app.
+- La entrega se simula con esperas cortas para poder ver las notificaciones; el seguimiento depende de que la app siga en ejecucion (si el sistema la cierra, el pedido queda en su ultimo estado).
+- Las notificaciones son locales al dispositivo; no las envia un servidor.
+- Los productos y repartidores son un catalogo fijo (solo lectura); se gestionan clientes y pedidos.
+- Una cuenta de cliente se vincula a su ficha por nombre y correo; si se cambian esos datos en la ficha, la cuenta deja de verla.
+- Si el archivo de datos esta danado, la app parte con los datos de ejemplo y deja una copia del archivo (`.danado`).
+- La entrega automatica queda en el historial como "Sistema".
 - Los datos de ejemplo (clientes, pedidos, precios, promociones y repartidores) son ficticios.

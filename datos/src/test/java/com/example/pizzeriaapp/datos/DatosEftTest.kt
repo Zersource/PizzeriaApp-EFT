@@ -18,6 +18,7 @@ import com.example.pizzeriaapp.utilidades.Fecha
 import com.example.pizzeriaapp.utilidades.Resultado
 import com.example.pizzeriaapp.utilidades.Seguridad
 import com.example.pizzeriaapp.utilidades.codificarLinea
+import com.example.pizzeriaapp.utilidades.intentar
 import com.example.pizzeriaapp.utilidades.decodificarLinea
 import com.example.pizzeriaapp.utilidades.validarClave
 import kotlinx.coroutines.Dispatchers
@@ -102,7 +103,6 @@ class DatosEftTest {
     fun recuperarContrasenaConPreguntaDeSeguridad() = correr {
         val d = contenedor(); d.prepararDatos()
         assertEquals("\u00BFCu\u00E1l es tu pizza favorita?", (d.auth.preguntaDe("admin") as Resultado.Exito).valor)
-        assertTrue(d.auth.preguntaDe("nadie") is Resultado.Error)
         // respuesta mala y clave debil se rechazan; la vieja clave sigue valiendo
         assertTrue(d.auth.restablecer("admin", "pepperoni", "Nueva2026") is Resultado.Error)
         assertTrue(d.auth.restablecer("admin", " MARGARITA ", "123") is Resultado.Error)
@@ -111,6 +111,27 @@ class DatosEftTest {
         assertTrue(d.auth.restablecer("admin", " MARGARITA ", "Nueva2026") is Resultado.Exito)
         assertTrue(d.auth.iniciarSesion("admin", "Pizza2026") is Resultado.Error)
         assertTrue(d.auth.iniciarSesion("admin", "Nueva2026") is Resultado.Exito)
+    }
+
+    @Test
+    fun recuperacionNoRevelaSiElUsuarioExiste() = correr {
+        val d = contenedor(); d.prepararDatos()
+        // un usuario inexistente ve la misma pregunta y recibe el mismo error que una respuesta incorrecta
+        val inexistente = d.auth.preguntaDe("nadie")
+        assertEquals(ServicioAuth.PREGUNTA_COMUN, (inexistente as Resultado.Exito).valor)
+        val sinCuenta = d.auth.restablecer("nadie", "margarita", "Nueva2026") as Resultado.Error
+        val respuestaMala = d.auth.restablecer("admin", "pepperoni", "Nueva2026") as Resultado.Error
+        assertEquals(ServicioAuth.ERROR_RECUPERACION, sinCuenta.mensaje)
+        assertEquals(sinCuenta.mensaje, respuestaMala.mensaje)
+    }
+
+    @Test
+    fun intentarNoDejaEscaparOtrasExcepciones() {
+        val error = intentar<Int> { throw IllegalStateException("interno") }
+        assertTrue(error is Resultado.Error)
+        assertFalse((error as Resultado.Error).mensaje.contains("interno"))
+        val conMensaje = intentar<Int> { require(false) { "mensaje claro" }; 1 } as Resultado.Error
+        assertEquals("mensaje claro", conMensaje.mensaje)
     }
 
     // ---------- clientes (CRUD) ----------
@@ -272,6 +293,28 @@ class DatosEftTest {
         val d = contenedor(danado); d.prepararDatos()
         assertEquals(2, d.pedidos.obtenerActuales().size)
         assertTrue(d.auth.iniciarSesion("admin", "Pizza2026") is Resultado.Exito)
+    }
+
+    @Test
+    fun archivoDanadoSeConservaComoCopia() = correr {
+        val danado = AlmacenMemoria("P\tP-001\tbasura")
+        val d = contenedor(danado); d.prepararDatos()
+        assertEquals("P\tP-001\tbasura", danado.copiaDanada)
+        // un archivo sano no genera copia
+        val sano = AlmacenMemoria(); contenedor(sano).prepararDatos()
+        val otra = AlmacenMemoria(sano.contenido); contenedor(otra).prepararDatos()
+        assertNull(otra.copiaDanada)
+    }
+
+    @Test
+    fun entregaAutomaticaQuedaComoSistema() = correr {
+        val d = contenedor(); d.prepararDatos()
+        d.sesion.abrir(d.cuentas.buscar("admin")!!)
+        d.pedidos.avanzar("P-001")
+        d.pedidos.avanzar("P-001", automatico = true)
+        val registros = d.historial.obtenerActuales().filter { it.pedidoId == "P-001" }
+        assertTrue(registros.any { it.texto.startsWith("Estado: En camino") && it.usuario == "admin" })
+        assertTrue(registros.any { it.texto.startsWith("Estado: Entregado") && it.usuario == "Sistema" })
     }
 
     @Test

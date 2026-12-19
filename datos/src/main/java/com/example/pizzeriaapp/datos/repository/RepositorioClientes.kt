@@ -13,8 +13,10 @@ interface RepositorioClientes {
     // false si el cliente no existe.
     suspend fun eliminar(cliente: Cliente): Boolean
 
+    // Indica si ya existe un cliente igual (mismo nombre y correo).
     suspend fun estaRegistrado(cliente: Cliente): Boolean
 
+    // Devuelve todos los clientes.
     suspend fun obtenerTodos(): List<Cliente>
 
     // Lectura inmediata, sin la carga simulada (Content Provider y refrescos).

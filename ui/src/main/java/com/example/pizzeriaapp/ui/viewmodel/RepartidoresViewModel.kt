@@ -23,6 +23,7 @@ class RepartidoresViewModel(
         viewModelScope.launch { pedidos.cambios.drop(1).collect { publicar() } }
     }
 
+    // Carga los repartidores y sus pedidos con indicador de progreso.
     fun cargar() {
         if (cargando) return
         ejecutarConProgreso(Pantalla.REPARTIDORES.mensajeCarga, pantallaCompleta = true) {
@@ -31,6 +32,7 @@ class RepartidoresViewModel(
         }
     }
 
+    // Publica a la vista el estado de cada repartidor (disponible o en ruta).
     private suspend fun publicar() {
         val enCamino = pedidos.obtenerActuales().filter { it.estado == EstadoPedido.EN_CAMINO }
         _lista.value = repartidores.obtenerTodos().map { repartidor ->

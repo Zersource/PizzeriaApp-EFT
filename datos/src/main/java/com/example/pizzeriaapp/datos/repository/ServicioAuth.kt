@@ -13,6 +13,7 @@ class ServicioAuth(
     // usuario -> (intentos fallidos, bloqueado hasta)
     private val fallos = mutableMapOf<String, Pair<Int, Long>>()
 
+    // Valida usuario y clave; con 3 fallos seguidos bloquea la cuenta por un tiempo. El mensaje de error no dice cual de los dos datos fallo.
     suspend fun iniciarSesion(usuario: String, clave: String): Resultado<Cuenta> {
         val id = usuario.trim().lowercase()
         if (id.isEmpty() || clave.isEmpty()) return Resultado.Error("Ingresa tu usuario y tu contrase\u00F1a.")
@@ -26,20 +27,21 @@ class ServicioAuth(
         return Resultado.Exito(cuenta)
     }
 
-    // Paso 1 de la recuperacion: mostrar la pregunta de seguridad de la cuenta.
+    // Paso 1 de la recuperacion: mostrar la pregunta de seguridad de la cuenta. Si el usuario no existe se
+    // muestra igual la pregunta comun: asi nadie puede descubrir que usuarios existen; el error sale al responder.
     suspend fun preguntaDe(usuario: String): Resultado<String> {
         val cuenta = cuentas.buscar(usuario)
-            ?: return Resultado.Error("No existe una cuenta con ese usuario.")
-        return Resultado.Exito(cuenta.pregunta)
+        return Resultado.Exito(cuenta?.pregunta ?: PREGUNTA_COMUN)
     }
 
     // Paso 2: si la respuesta es correcta y la clave nueva es valida, se cambia la clave.
     suspend fun restablecer(usuario: String, respuesta: String, nuevaClave: String): Resultado<Unit> {
         val id = usuario.trim().lowercase()
         bloqueo(id)?.let { return it }
-        val cuenta = cuentas.buscar(id) ?: return Resultado.Error("No existe una cuenta con ese usuario.")
-        if (!cuenta.respuestaCorrecta(respuesta)) {
-            return registrarFallo(id) ?: Resultado.Error("La respuesta de seguridad no es correcta.")
+        val cuenta = cuentas.buscar(id)
+        // Mismo mensaje si el usuario no existe o si la respuesta es incorrecta.
+        if (cuenta == null || !cuenta.respuestaCorrecta(respuesta)) {
+            return registrarFallo(id) ?: Resultado.Error(ERROR_RECUPERACION)
         }
         validarClave(nuevaClave)?.let { return Resultado.Error(it) }
         cuentas.guardar(cuenta.conClave(nuevaClave))
@@ -47,6 +49,7 @@ class ServicioAuth(
         return Resultado.Exito(Unit)
     }
 
+    // Devuelve el error de bloqueo si la cuenta esta bloqueada en este momento; null si no.
     private fun bloqueo(id: String): Resultado.Error? {
         val hasta = fallos[id]?.second ?: return null
         val restante = hasta - reloj()
@@ -69,5 +72,7 @@ class ServicioAuth(
     companion object {
         const val MAX_INTENTOS = 3
         const val BLOQUEO_MS = 30_000L
+        const val PREGUNTA_COMUN = "\u00BFCu\u00E1l es tu pizza favorita?"
+        const val ERROR_RECUPERACION = "Usuario o respuesta incorrectos."
     }
 }

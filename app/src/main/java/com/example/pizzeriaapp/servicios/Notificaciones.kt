@@ -20,6 +20,7 @@ object Notificaciones {
     private const val CANAL_AVISOS = "avisos_pedidos"
     private const val CANAL_SEGUIMIENTO = "seguimiento"
 
+    // Crea los dos canales de notificacion (avisos y seguimiento); es seguro llamarlo varias veces.
     fun crearCanales(context: Context) {
         if (Build.VERSION.SDK_INT < 26) return
         val gestor = context.getSystemService(NotificationManager::class.java)

@@ -28,11 +28,13 @@ import com.example.pizzeriaapp.ui.viewmodel.ProductoUi
 import com.example.pizzeriaapp.ui.viewmodel.RegistroUi
 import com.example.pizzeriaapp.ui.viewmodel.RepartidorUi
 
+// Texto de titulo de una tarjeta de lista.
 @Composable
 private fun Titulo(texto: String) {
     Text(text = texto, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
 }
 
+// Linea de detalle de una tarjeta de lista.
 @Composable
 private fun Linea(texto: String) {
     Text(text = texto, style = MaterialTheme.typography.bodyMedium)
@@ -50,6 +52,7 @@ private fun ConfirmarEliminar(titulo: String, texto: String, onConfirmar: () -> 
     )
 }
 
+// Tarjeta de un cliente, con sus botones de editar y eliminar (con confirmacion).
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun FilaCliente(
@@ -128,6 +131,7 @@ fun FilaPedido(
     }
 }
 
+// Tarjeta de un repartidor con su estado y los pedidos que lleva.
 @Composable
 fun FilaRepartidor(repartidor: RepartidorUi, modifier: Modifier = Modifier) {
     Card(modifier = modifier.fillMaxWidth()) {
@@ -144,6 +148,7 @@ fun FilaRepartidor(repartidor: RepartidorUi, modifier: Modifier = Modifier) {
     }
 }
 
+// Tarjeta de un producto del catalogo.
 @Composable
 fun FilaProducto(producto: ProductoUi, modifier: Modifier = Modifier) {
     Card(modifier = modifier.fillMaxWidth()) {
@@ -161,6 +166,7 @@ fun FilaProducto(producto: ProductoUi, modifier: Modifier = Modifier) {
     }
 }
 
+// Tarjeta de un registro del historial.
 @Composable
 fun FilaRegistro(registro: RegistroUi, modifier: Modifier = Modifier) {
     Card(modifier = modifier.fillMaxWidth()) {

@@ -14,11 +14,13 @@ data class Cuenta(
     val salRespuesta: String,
     val hashRespuesta: String
 ) {
+    // Devuelve la cuenta con una clave nueva (con sal nueva y hash).
     fun conClave(nuevaClave: String): Cuenta {
         val nuevaSal = Seguridad.nuevaSal()
         return copy(sal = nuevaSal, hash = Seguridad.hash(nuevaClave, nuevaSal))
     }
 
+    // Compara la respuesta de seguridad (sin distinguir mayusculas) con su hash guardado.
     fun respuestaCorrecta(respuesta: String): Boolean =
         Seguridad.coincide(normalizar(respuesta), salRespuesta, hashRespuesta)
 

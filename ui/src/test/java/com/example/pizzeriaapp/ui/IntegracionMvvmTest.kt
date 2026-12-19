@@ -332,9 +332,14 @@ class IntegracionMvvmTest {
         auth.irARecuperar()
         assertEquals(ModoAcceso.PREGUNTA, auth.modo.value)
 
+        // un usuario inexistente ve la misma pantalla; el error aparece recien al responder (sin revelar si existe)
         auth.buscarPregunta("nadie")
         advanceUntilIdle()
+        assertEquals(ModoAcceso.NUEVA_CLAVE, auth.modo.value)
+        auth.restablecer("nadie", "margarita", "Nueva2026", "Nueva2026")
+        advanceUntilIdle()
         assertTrue(auth.aviso.value!!.esError)
+        auth.irARecuperar()
 
         auth.buscarPregunta("admin")
         advanceUntilIdle()

@@ -10,4 +10,5 @@ val PROMOCIONES: List<Promocion> = listOf(
     Promocion("Promo Navidad", Fecha(2026, 12, 15), Fecha(2026, 12, 31), "15% de descuento en todos tus pedidos hasta el 31 de diciembre.")
 )
 
+// Promociones cuyo periodo incluye la fecha indicada.
 fun promocionesVigentes(hoy: Fecha): List<Promocion> = PROMOCIONES.filter { hoy in it.desde..it.hasta }

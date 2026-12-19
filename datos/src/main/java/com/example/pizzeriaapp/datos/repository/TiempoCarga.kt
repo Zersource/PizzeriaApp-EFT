@@ -1,4 +1,5 @@
 package com.example.pizzeriaapp.datos.repository
 
-// Tiempo de carga simulado: los datos estan en memoria y esta espera permite ver el progreso.
-const val TIEMPO_CARGA_MS = 2000L
+// Espera minima que simula una carga: los datos estan en memoria, asi que solo alcanza para mostrar el indicador
+// de progreso un instante sin hacer lenta la app.
+const val TIEMPO_CARGA_MS = 250L

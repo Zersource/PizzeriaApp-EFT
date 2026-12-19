@@ -15,6 +15,7 @@ const val PRECIO_EXTRA = 700.0            // por ingrediente extra y por pizza
 // Los periodos salen de la lista de promociones.
 val PERIODOS_PROMOCION: List<ClosedRange<Fecha>> get() = PROMOCIONES.map { it.desde..it.hasta }
 
+// Resultado del calculo de un pedido: subtotal, porcentajes, descuento, impuestos y total.
 data class DesglosePedido(
     val subtotal: Double,
     val porcentajeVolumen: Double,
@@ -24,6 +25,7 @@ data class DesglosePedido(
     val total: Double
 )
 
+// Calcula el desglose de un pedido segun tamano, extras, descuento por volumen, promocion vigente e IVA.
 fun calcularDesglose(
     productos: List<Producto>,
     fecha: Fecha,

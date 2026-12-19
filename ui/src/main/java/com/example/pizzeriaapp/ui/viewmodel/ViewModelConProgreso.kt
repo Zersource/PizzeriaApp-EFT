@@ -37,10 +37,12 @@ abstract class ViewModelConProgreso : ViewModel() {
         }
     }
 
+    // Publica un mensaje para el usuario (error o exito).
     protected fun mostrarAviso(texto: String, esError: Boolean) {
         _aviso.value = Aviso(texto, esError)
     }
 
+    // Oculta el mensaje actual.
     fun ocultarAviso() {
         _aviso.value = _aviso.value?.copy(visible = false)
     }

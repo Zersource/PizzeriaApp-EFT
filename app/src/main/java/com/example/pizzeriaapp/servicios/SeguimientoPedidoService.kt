@@ -15,6 +15,7 @@ import com.example.pizzeriaapp.datos.model.avisoDemora
 import com.example.pizzeriaapp.datos.model.avisoParaCliente
 import com.example.pizzeriaapp.datos.model.avisoProximo
 import com.example.pizzeriaapp.datos.model.avisoRecibido
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -48,7 +49,13 @@ class SeguimientoPedidoService : Service() {
         // Un cambio nuevo del mismo pedido reemplaza la tarea anterior.
         tareas.remove(id)?.cancel()
         tareas[id] = alcance.launch {
-            seguirPedido(id)
+            try {
+                seguirPedido(id)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // Un fallo siguiendo un pedido no debe cerrar la app ni dejar el servicio en primer plano.
+            }
             tareas.remove(id)
             terminarSiNoHayTareas()
         }
@@ -79,12 +86,13 @@ class SeguimientoPedidoService : Service() {
                 aviso(pedido, "Tu pedido est\u00E1 por llegar", avisoProximo(pedido), 2)
                 delay(DURACION_REPARTO_MS / 2)
                 pedido = pedidos.buscar(id) ?: return
-                if (pedido.estado == EstadoPedido.EN_CAMINO) avisar(pedidos.avanzar(id))
+                if (pedido.estado == EstadoPedido.EN_CAMINO) avisar(pedidos.avanzar(id, automatico = true))
             }
             else -> avisar(pedido)
         }
     }
 
+    // Avisa al cliente el estado actual del pedido (cada estado usa su propio numero de notificacion).
     private fun avisar(pedido: Pedido) {
         val texto = avisoParaCliente(pedido) ?: return
         aviso(pedido, "Pedido ${pedido.estado.etiqueta.lowercase()}", texto, 10 + pedido.estado.ordinal)
@@ -95,6 +103,7 @@ class SeguimientoPedidoService : Service() {
         Notificaciones.avisar(this, pedido.id.hashCode() * 100 + tipo, titulo, texto, pedido.id)
     }
 
+    // Cierra el servicio cuando ya no queda ningun pedido en seguimiento.
     private fun terminarSiNoHayTareas() {
         if (tareas.isEmpty()) {
             ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)

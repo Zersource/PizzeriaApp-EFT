@@ -7,8 +7,8 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 
 // Tiempos unicos para toda la app, asi las transiciones se ven consistentes.
-const val FADE_SALIDA_MS = 300
-const val FADE_ENTRADA_MS = 500
+const val FADE_SALIDA_MS = 200
+const val FADE_ENTRADA_MS = 300
 
 // Fade In: parte cuando termina el Fade Out anterior, para que las pantallas no se superpongan.
 val entradaSuave: EnterTransition =

@@ -52,6 +52,7 @@ class NuevoPedidoActivity : BaseActivity(Pantalla.NUEVO_PEDIDO) {
         pedirPermisoNotificaciones()
     }
 
+    // Vuelve a la lista de pedidos y cierra esta pantalla.
     private fun volverALista() {
         startActivity(Intent(this, PedidosActivity::class.java))
         finish()

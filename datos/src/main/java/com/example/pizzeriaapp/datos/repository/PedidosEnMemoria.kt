@@ -55,13 +55,13 @@ class PedidosEnMemoria(
 
     override suspend fun buscar(id: String): Pedido? = mutex.withLock { pedidos.find { it.id == id } }
 
-    override suspend fun avanzar(id: String): Pedido {
+    override suspend fun avanzar(id: String, automatico: Boolean): Pedido {
         val disponibles = repartidores.obtenerTodos()
         val nuevo = cambiar(id) { pedido ->
             if (pedido.estado == EstadoPedido.EN_PREPARACION) pedido.avanzar(menosOcupado(disponibles)) else pedido.avanzar()
         }
         val quien = nuevo.repartidor?.let { " con ${it.nombre}" } ?: ""
-        anotar(nuevo, "Estado: ${nuevo.estado.etiqueta}$quien")
+        anotar(nuevo, "Estado: ${nuevo.estado.etiqueta}$quien", automatico)
         avisarCambio()
         return nuevo
     }
@@ -120,15 +120,18 @@ class PedidosEnMemoria(
             pedidos.count { it.estado == EstadoPedido.EN_CAMINO && it.repartidor?.nombre == repartidor.nombre }
         }
 
+    // Aplica un cambio a un pedido de forma exclusiva (mutex) y deja el resultado en la lista; falla si no existe.
     private suspend fun cambiar(id: String, transformar: (Pedido) -> Pedido): Pedido = mutex.withLock {
         val posicion = pedidos.indexOfFirst { it.id == id }
         require(posicion >= 0) { "No existe el pedido $id." }
         transformar(pedidos[posicion]).also { pedidos[posicion] = it }
     }
 
-    private suspend fun anotar(pedido: Pedido, texto: String) =
-        historial.anotar(pedido.id, pedido.cliente.nombre, usuario(), texto)
+    // Registra en el historial una accion hecha sobre el pedido.
+    private suspend fun anotar(pedido: Pedido, texto: String, automatico: Boolean = false) =
+        historial.anotar(pedido.id, pedido.cliente.nombre, if (automatico) "Sistema" else usuario(), texto)
 
+    // Notifica a quien observa los pedidos y a la persistencia que hubo un cambio.
     private suspend fun avisarCambio() {
         _cambios.update { it + 1 }
         alCambiar()

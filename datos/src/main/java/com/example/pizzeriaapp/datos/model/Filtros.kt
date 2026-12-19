@@ -2,6 +2,7 @@ package com.example.pizzeriaapp.datos.model
 
 // Filtrado y ordenamiento de las listas (funciones puras: se prueban sin Android).
 
+// Criterios de orden de la lista de pedidos.
 enum class OrdenPedidos(val etiqueta: String) {
     RECIENTES("M\u00E1s recientes"),
     ANTIGUOS("M\u00E1s antiguos"),
@@ -9,6 +10,7 @@ enum class OrdenPedidos(val etiqueta: String) {
     CLIENTE("Cliente A-Z")
 }
 
+// Filtro de pedidos: estado (categoria), texto de busqueda y orden.
 data class FiltroPedidos(
     val estado: EstadoPedido? = null,
     val texto: String = "",
@@ -33,11 +35,13 @@ fun List<Pedido>.filtrar(filtro: FiltroPedidos): List<Pedido> {
     }
 }
 
+// Criterios de orden de la lista de clientes.
 enum class OrdenClientes(val etiqueta: String) {
     NOMBRE_AZ("Nombre A-Z"),
     NOMBRE_ZA("Nombre Z-A")
 }
 
+// Filtra clientes por nombre, correo o telefono y los ordena segun el criterio.
 fun List<Cliente>.filtrarClientes(texto: String, orden: OrdenClientes): List<Cliente> {
     val buscado = texto.trim()
     val coinciden = filter {

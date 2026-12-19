@@ -5,6 +5,7 @@ package com.example.pizzeriaapp.datos.model
 @Retention(AnnotationRetention.RUNTIME)
 annotation class Promocionable(val descripcion: String)
 
+// Indica si el producto lleva la anotacion @Promocionable, es decir, si participa en las promociones.
 fun esPromocionable(producto: Producto): Boolean =
     producto.javaClass.isAnnotationPresent(Promocionable::class.java)
 

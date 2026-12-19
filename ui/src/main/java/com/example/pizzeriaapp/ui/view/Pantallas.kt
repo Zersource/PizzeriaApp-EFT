@@ -74,6 +74,7 @@ fun PantallaClientes(
     }
 }
 
+// Texto que se muestra cuando una lista no tiene elementos.
 @Composable
 private fun TextoVacio(texto: String) {
     Text(text = texto, modifier = anchoContenido.fillMaxWidth().padding(8.dp))

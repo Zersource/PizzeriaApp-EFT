@@ -2,6 +2,7 @@ package com.example.pizzeriaapp.datos.model
 
 // Producto y sus tipos: pizza, bebida, ingrediente y combo.
 
+// Categorias del catalogo, usadas para filtrar.
 enum class CategoriaProducto(val etiqueta: String) {
     PIZZA("Pizza"),
     BEBIDA("Bebida"),
@@ -9,6 +10,7 @@ enum class CategoriaProducto(val etiqueta: String) {
     COMBO("Combo")
 }
 
+// Producto con nombre, categoria y precio; los tipos concretos heredan de esta clase.
 open class Producto(
     val nombre: String,
     val categoria: CategoriaProducto,
@@ -32,13 +34,17 @@ open class Producto(
     override fun toString(): String = "${categoria.etiqueta} $nombre"
 }
 
+// Pizza del catalogo.
 @Promocionable("Pizza elegible para promociones")
 class Pizza(nombre: String, precio: Double) : Producto(nombre, CategoriaProducto.PIZZA, precio)
 
+// Bebida del catalogo.
 class Bebida(nombre: String, precio: Double) : Producto(nombre, CategoriaProducto.BEBIDA, precio)
 
+// Ingrediente extra.
 class Ingrediente(nombre: String, precio: Double) : Producto(nombre, CategoriaProducto.INGREDIENTE, precio)
 
+// Combo formado por varios productos.
 @Promocionable("Combo elegible para promociones")
 class Combo(nombre: String, precio: Double, val contenido: List<Producto>) :
     Producto(nombre, CategoriaProducto.COMBO, precio)

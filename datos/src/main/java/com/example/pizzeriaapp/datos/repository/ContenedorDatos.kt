@@ -38,7 +38,10 @@ class ContenedorDatos(
     // o el Content Provider). Si no hay nada guardado, parte con los datos de ejemplo.
     suspend fun prepararDatos() = mutex.withLock {
         if (listo) return@withLock
-        val guardado = almacen.leer()?.let { texto -> runCatching { persistencia.decodificar(texto) }.getOrNull() }
+        val texto = almacen.leer()
+        val guardado = texto?.let { runCatching { persistencia.decodificar(it) }.getOrNull() }
+        // Archivo ilegible: se conserva una copia antes de que el guardado lo reemplace con datos nuevos.
+        if (texto != null && guardado == null) almacen.conservarCopiaDanada(texto)
         if (guardado != null) {
             clientes.restaurar(guardado.clientes)
             pedidos.restaurar(guardado.pedidos)
@@ -52,6 +55,7 @@ class ContenedorDatos(
         guardar()
     }
 
+    // Guarda todos los datos en el almacen; si falla el disco queda registrado el error y la app sigue funcionando.
     private suspend fun guardar() {
         if (!listo) return
         mutexGuardado.withLock {

@@ -27,6 +27,7 @@ class AuthViewModel(
     // Si ya hay sesion abierta (por ejemplo al girar la pantalla) se pasa directo al inicio.
     fun hayEmpleadoConSesion(): Boolean = sesion.cuenta != null
 
+    // Inicia sesion con usuario y clave; si es correcto avisa a la actividad para entrar.
     fun iniciarSesion(usuario: String, clave: String) {
         if (cargando) return
         if (usuario.isBlank() || clave.isEmpty()) {
@@ -46,6 +47,7 @@ class AuthViewModel(
         }
     }
 
+    // La actividad ya atendio el ingreso; se limpia para no repetirlo al girar la pantalla.
     fun ingresoAtendido() {
         _ingreso.value = null
     }
@@ -93,11 +95,13 @@ class AuthViewModel(
         }
     }
 
+    // Pasa a la pantalla de recuperar contrasena.
     fun irARecuperar() {
         ocultarAviso()
         _modo.value = ModoAcceso.PREGUNTA
     }
 
+    // Vuelve a la pantalla de acceso.
     fun volverAEntrar() {
         ocultarAviso()
         _modo.value = ModoAcceso.ENTRAR

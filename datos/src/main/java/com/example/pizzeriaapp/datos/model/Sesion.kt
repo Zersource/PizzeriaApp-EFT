@@ -13,11 +13,13 @@ class Sesion {
     val usuario: String? get() = cuenta?.usuario
     val esPersonal: Boolean get() = cuenta?.rol == Rol.PERSONAL
 
+    // Abre la sesion con la cuenta que acaba de ingresar.
     fun abrir(nueva: Cuenta) {
         cuenta = nueva
         promocionAvisada = false
     }
 
+    // Cierra la sesion y olvida la cuenta.
     fun cerrar() {
         cuenta = null
         promocionAvisada = false

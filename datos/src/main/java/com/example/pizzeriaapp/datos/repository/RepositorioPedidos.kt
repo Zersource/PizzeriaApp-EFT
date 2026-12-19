@@ -23,18 +23,23 @@ interface RepositorioPedidos {
         preferencias: String = ""
     ): Pedido
 
+    // Devuelve todos los pedidos (con la espera simulada de carga).
     suspend fun obtenerTodos(): List<Pedido>
 
     // Lectura inmediata, sin la carga simulada.
     suspend fun obtenerActuales(): List<Pedido>
 
+    // Busca un pedido por su numero; null si no existe.
     suspend fun buscar(id: String): Pedido?
 
     // Lanzan IllegalArgumentException si el pedido no existe o su estado no lo permite.
-    suspend fun avanzar(id: String): Pedido
+    // automatico = true cuando avanza el seguimiento del sistema y no una persona: el historial lo anota como "Sistema".
+    suspend fun avanzar(id: String, automatico: Boolean = false): Pedido
 
+    // Cancela un pedido que aun no fue entregado.
     suspend fun cancelar(id: String): Pedido
 
+    // Cambia direccion, preferencias, tamano y extras de un pedido que sigue en preparacion.
     suspend fun actualizar(
         id: String, direccion: String, preferencias: String, tamano: TamanoPizza, extras: List<String>
     ): Pedido
@@ -45,5 +50,6 @@ interface RepositorioPedidos {
     // Cuando se edita un cliente, sus pedidos pasan a mostrar los datos nuevos.
     suspend fun reemplazarCliente(anterior: Cliente, nuevo: Cliente)
 
+    // Reemplaza todos los pedidos por la lista indicada (al cargar los datos guardados).
     suspend fun restaurar(lista: List<Pedido>)
 }

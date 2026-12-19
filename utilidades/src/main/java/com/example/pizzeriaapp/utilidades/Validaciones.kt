@@ -9,6 +9,7 @@ private val REGEX_TELEFONO = Regex("""^\+?(\d{2})[\s.-]*\(?(\d{3})\)?[\s.-]*(\d{
 
 val CANTIDAD_PERMITIDA: IntRange = 1..100
 
+// Indica si el correo tiene un formato valido.
 fun esCorreoValido(correo: String): Boolean = REGEX_CORREO.matches(correo.trim())
 
 // Devuelve el telefono en formato uniforme +XX (XXX) XXX-XXXX, o null si no calza con el patron.
@@ -18,6 +19,7 @@ fun formatearTelefono(telefono: String): String? {
     return "+$pais ($area) $bloque1-$bloque2"
 }
 
+// Indica si la cantidad esta dentro del rango permitido.
 fun cantidadValida(cantidad: Int): Boolean = cantidad in CANTIDAD_PERMITIDA
 
 // Datos de un cliente ya validados (telefono en formato uniforme).

@@ -7,12 +7,14 @@ import java.security.SecureRandom
 object Seguridad {
     private const val ITERACIONES = 5_000
 
+    // Genera una sal aleatoria de 16 bytes en texto.
     fun nuevaSal(): String {
         val bytes = ByteArray(16)
         SecureRandom().nextBytes(bytes)
         return bytes.joinToString("") { "%02x".format(it) }
     }
 
+    // Calcula el hash SHA-256 repetido 5000 veces de la clave con su sal.
     fun hash(clave: String, sal: String): String {
         val digest = MessageDigest.getInstance("SHA-256")
         var actual = (sal + clave).toByteArray(Charsets.UTF_8)

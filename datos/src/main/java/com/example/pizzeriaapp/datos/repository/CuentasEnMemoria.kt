@@ -4,6 +4,7 @@ import com.example.pizzeriaapp.datos.model.Cuenta
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
+// Cuentas de usuario guardadas en memoria; avisa cada vez que cambian para persistirlas.
 class CuentasEnMemoria(private val alCambiar: suspend () -> Unit = {}) : RepositorioCuentas {
     private val mutex = Mutex()
     private val cuentas = mutableMapOf<String, Cuenta>()

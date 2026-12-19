@@ -44,10 +44,12 @@ class MainViewModel(
         ejecutarConProgreso(Pantalla.INICIO.mensajeCarga, pantallaCompleta = true) { actualizarResumen() }
     }
 
+    // La actividad ya mostro el aviso de promocion; se limpia para no repetirlo.
     fun promocionAtendida() {
         _promocionParaAvisar.value = null
     }
 
+    // Calcula el resumen del inicio y decide si hay que avisar una promocion al cliente.
     private suspend fun actualizarResumen() {
         val cuenta = sesion.cuenta
         val promos = promocionesVigentes(hoy())

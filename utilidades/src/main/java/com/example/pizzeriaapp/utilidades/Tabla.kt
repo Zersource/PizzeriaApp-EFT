@@ -3,10 +3,13 @@ package com.example.pizzeriaapp.utilidades
 // Formato de texto simple para guardar registros: un registro por linea, campos separados por tabulador.
 // Los caracteres especiales se escapan para que un nombre con tabulador o salto de linea no rompa el archivo.
 
+// Une los campos en una linea separada por tabuladores, escapando los caracteres especiales.
 fun codificarLinea(campos: List<String>): String = campos.joinToString("\t") { escapar(it) }
 
+// Separa una linea en sus campos y deshace el escape.
 fun decodificarLinea(linea: String): List<String> = linea.split("\t").map { desescapar(it) }
 
+// Reemplaza tabuladores, saltos de linea y la barra invertida por secuencias seguras.
 private fun escapar(texto: String): String = buildString {
     for (c in texto) when (c) {
         '\\' -> append("\\\\")
@@ -17,6 +20,7 @@ private fun escapar(texto: String): String = buildString {
     }
 }
 
+// Deshace el reemplazo hecho por escapar.
 private fun desescapar(texto: String): String = buildString {
     var i = 0
     while (i < texto.length) {

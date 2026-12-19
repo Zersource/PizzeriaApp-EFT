@@ -48,6 +48,7 @@ abstract class BaseActivity(private val pantalla: Pantalla) : ComponentActivity(
         }
     }
 
+    // Muestra el contenido Compose dentro de la estructura comun (barra, menu, progreso y avisos); titulo reemplaza al de la pantalla.
     protected fun mostrar(viewModel: ViewModelConProgreso, titulo: String? = null, contenido: @Composable (ocupado: Boolean) -> Unit) {
         setContent {
             val carga by viewModel.carga.observeAsState(EstadoCarga())
@@ -80,6 +81,7 @@ abstract class BaseActivity(private val pantalla: Pantalla) : ComponentActivity(
         irAlLogin()
     }
 
+    // Deja el acceso (login) como unica pantalla de la pila.
     private fun irAlLogin() {
         startActivity(
             Intent(this, LoginActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
@@ -96,6 +98,7 @@ abstract class BaseActivity(private val pantalla: Pantalla) : ComponentActivity(
         }
     }
 
+    // Devuelve la actividad que corresponde a cada opcion del menu.
     private fun actividadDe(destino: Pantalla): Class<out BaseActivity> = when (destino) {
         Pantalla.INICIO -> MainActivity::class.java
         Pantalla.PEDIDOS -> PedidosActivity::class.java

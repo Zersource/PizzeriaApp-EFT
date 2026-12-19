@@ -16,11 +16,23 @@ import java.io.File
 
 // Donde se guardan los datos. En el telefono es un archivo; en las pruebas, la memoria.
 interface Almacen {
+    // Lee el contenido guardado; null si todavia no existe.
     fun leer(): String?
+    // Reemplaza el contenido guardado por el texto indicado.
     fun escribir(texto: String)
+    // Si el contenido guardado esta danado, se conserva aparte antes de empezar de nuevo (por defecto no hace nada).
+    fun conservarCopiaDanada(texto: String) {}
 }
 
+// Almacen en memoria, usado en las pruebas.
 class AlmacenMemoria(var contenido: String? = null) : Almacen {
+    var copiaDanada: String? = null
+        private set
+
+    override fun conservarCopiaDanada(texto: String) {
+        copiaDanada = texto
+    }
+
     override fun leer(): String? = contenido
     override fun escribir(texto: String) {
         contenido = texto
@@ -32,6 +44,11 @@ class AlmacenMemoria(var contenido: String? = null) : Almacen {
 class AlmacenArchivo(private val archivo: File) : Almacen {
     override fun leer(): String? = if (archivo.exists()) archivo.readText(Charsets.UTF_8) else null
 
+    // Deja el archivo danado como "<nombre>.danado" para no perder datos por una lectura fallida.
+    override fun conservarCopiaDanada(texto: String) {
+        runCatching { File(archivo.parentFile, archivo.name + ".danado").writeText(texto, Charsets.UTF_8) }
+    }
+
     override fun escribir(texto: String) {
         val temporal = File(archivo.parentFile, archivo.name + ".tmp")
         temporal.writeText(texto, Charsets.UTF_8)
@@ -42,6 +59,7 @@ class AlmacenArchivo(private val archivo: File) : Almacen {
     }
 }
 
+// Conjunto de datos que se guardan: cuentas, clientes, pedidos e historial.
 class DatosGuardados(
     val clientes: List<Cliente>,
     val pedidos: List<Pedido>,
@@ -53,6 +71,7 @@ class DatosGuardados(
 // en el catalogo, porque no se guardan sus precios.
 class Persistencia(private val catalogo: List<Producto>, private val repartidores: List<Repartidor>) {
 
+    // Convierte los datos a texto, una linea por registro con campos separados por tabulador.
     fun codificar(datos: DatosGuardados): String {
         val lineas = mutableListOf<String>()
         datos.clientes.forEach { lineas += codificarLinea(listOf("C") + campos(it)) }
@@ -100,7 +119,9 @@ class Persistencia(private val catalogo: List<Producto>, private val repartidore
         return DatosGuardados(clientes, pedidos, historial, cuentas)
     }
 
+    // Campos de un cliente, en el orden en que se guardan.
     private fun campos(c: Cliente) = listOf(c.nombre, c.correo, c.telefono, c.direccion, c.preferencias)
 
+    // Reconstruye un cliente a partir de sus campos guardados.
     private fun cliente(f: List<String>, desde: Int) = Cliente(f[desde], f[desde + 1], f[desde + 2], f[desde + 3], f[desde + 4])
 }

@@ -52,6 +52,7 @@ class PedidosActivity : BaseActivity(Pantalla.PEDIDOS) {
         if (!redirigida) atenderEnlace(intent)
     }
 
+    // Atiende el enlace profundo pizzeria://pedido/<id> (por ejemplo, al tocar una notificacion).
     private fun atenderEnlace(intent: Intent) {
         if (intent.action == Intent.ACTION_VIEW) {
             viewModel.abrirEnlace(pedidoDesdeEnlace(intent.dataString))

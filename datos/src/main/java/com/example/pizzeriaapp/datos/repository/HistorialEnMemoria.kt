@@ -4,6 +4,7 @@ import com.example.pizzeriaapp.datos.model.RegistroActividad
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
+// Historial de actividad guardado en memoria; cada registro nuevo se persiste.
 class HistorialEnMemoria(
     private val reloj: () -> Long = { System.currentTimeMillis() },
     private val alCambiar: suspend () -> Unit = {}

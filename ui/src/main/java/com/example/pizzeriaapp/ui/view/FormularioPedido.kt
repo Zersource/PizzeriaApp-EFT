@@ -184,6 +184,7 @@ private fun SeccionPizza(
     )
 }
 
+// Campo de texto del formulario con ayuda y mensaje de error.
 @Composable
 private fun Campo(
     valor: String,

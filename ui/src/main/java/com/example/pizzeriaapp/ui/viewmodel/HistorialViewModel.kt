@@ -34,6 +34,7 @@ class HistorialViewModel(
         viewModelScope.launch { pedidos.cambios.drop(1).collect { publicar() } }
     }
 
+    // Carga el historial con indicador de progreso.
     fun cargar() {
         if (cargando) return
         ejecutarConProgreso(Pantalla.HISTORIAL.mensajeCarga, pantallaCompleta = true) {
@@ -42,6 +43,7 @@ class HistorialViewModel(
         }
     }
 
+    // Filtra el historial por el texto buscado.
     fun buscar(nuevo: String) {
         texto = nuevo
         viewModelScope.launch { publicar() }
@@ -70,6 +72,7 @@ class HistorialViewModel(
         }
     }
 
+    // Publica a la vista el historial que corresponde al usuario (el cliente ve solo el suyo).
     private suspend fun publicar() {
         val cuenta = sesion.cuenta
         val propios = historial.obtenerActuales().filter { registro ->
@@ -86,7 +89,9 @@ class HistorialViewModel(
         )
     }
 
+    // Convierte un registro del modelo en el que ve la pantalla.
     private fun RegistroActividad.aVista() = RegistroUi(pedidoId, cliente, usuario, this.texto, formatoHora(marca))
 }
 
+// Da formato dia-mes hora:minuto a una marca de tiempo.
 fun horaLegible(marca: Long): String = SimpleDateFormat("dd-MM HH:mm", Locale.US).format(Date(marca))

@@ -5,6 +5,7 @@ import com.example.pizzeriaapp.utilidades.validarDatosCliente
 
 // Cliente de la pizzeria: un Usuario con desestructuracion e igualdad por nombre y correo.
 
+// Cliente de la pizzeria: nombre, correo, telefono, direccion y preferencias de compra.
 class Cliente(
     nombre: String,
     correo: String,

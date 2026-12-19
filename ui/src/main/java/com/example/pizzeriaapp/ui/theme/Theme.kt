@@ -71,6 +71,7 @@ private val LightColorScheme = lightColorScheme(
     outlineVariant = Color(0xFFC1C9BF)
 )
 
+// Tema de la aplicacion: colores verde, queso y salsa, claro u oscuro, y la barra de estado con buen contraste.
 @Composable
 fun PizzeriaAppTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),

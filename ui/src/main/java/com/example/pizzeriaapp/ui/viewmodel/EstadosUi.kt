@@ -74,6 +74,7 @@ data class EdicionUi(
 // Una linea del historial para mostrar.
 data class RegistroUi(val pedidoId: String, val cliente: String, val usuario: String, val texto: String, val hora: String)
 
+// Estado de la pantalla de historial: registros mostrados, total y texto de busqueda.
 data class HistorialUiState(val registros: List<RegistroUi> = emptyList(), val total: Int = 0, val texto: String = "")
 
 // Textos de la pantalla de inicio. rol permite mostrar los botones que corresponden.
@@ -86,8 +87,10 @@ data class InicioUi(
 // Pasos de la pantalla de acceso: entrar, pedir la pregunta de seguridad, o poner la clave nueva.
 enum class ModoAcceso { ENTRAR, PREGUNTA, NUEVA_CLAVE }
 
+// Opcion de producto para elegir en el formulario de pedido.
 data class OpcionProducto(val nombre: String, val etiqueta: String)
 
+// Producto listo para mostrar: nombre, detalle, promocion y categoria.
 data class ProductoUi(val nombre: String, val detalle: String, val promocion: String?, val categoria: String = "")
 
 // Catalogo con filtro por categoria (categoria null = todas).
@@ -113,6 +116,7 @@ data class PedidoUi(
     val repartidor: String? = null
 )
 
+// Estado de la pantalla de pedidos: lista visible, total, filtro de estado, texto y orden.
 data class PedidosUiState(
     val pedidos: List<PedidoUi> = emptyList(),
     val total: Int = 0,
@@ -124,4 +128,5 @@ data class PedidosUiState(
     val clientes: List<String> = emptyList()
 )
 
+// Repartidor listo para mostrar, con su estado y los pedidos que lleva.
 data class RepartidorUi(val nombre: String, val telefono: String, val estado: String, val pedidos: List<String>)

@@ -32,6 +32,7 @@ fun TarjetaResumen(resumen: String, modifier: Modifier = Modifier) {
     }
 }
 
+// Muestra un aviso: en el color de error si fallo y en el color principal si salio bien.
 @Composable
 fun TextoAviso(aviso: Aviso, modifier: Modifier = Modifier) {
     val color = if (aviso.esError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary

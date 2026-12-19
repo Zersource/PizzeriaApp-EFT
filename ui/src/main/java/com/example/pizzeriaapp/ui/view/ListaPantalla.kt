@@ -29,6 +29,7 @@ fun ListaPantalla(contenido: LazyListScope.() -> Unit) {
     )
 }
 
+// Texto de subtitulo dentro de una pantalla.
 @Composable
 fun Subtitulo(texto: String) {
     Text(text = texto, style = MaterialTheme.typography.titleLarge, modifier = anchoContenido.fillMaxWidth())

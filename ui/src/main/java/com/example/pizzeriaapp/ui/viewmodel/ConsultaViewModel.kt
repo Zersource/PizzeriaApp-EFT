@@ -14,6 +14,7 @@ class ConsultaViewModel(private val repositorio: RepositorioProductos) : ViewMod
 
     private var todos: List<ProductoUi> = emptyList()
 
+    // Carga el catalogo de productos con indicador de progreso.
     fun cargar() {
         if (cargando) return
         ejecutarConProgreso(Pantalla.PRODUCTOS.mensajeCarga, pantallaCompleta = true) {
@@ -29,8 +30,10 @@ class ConsultaViewModel(private val repositorio: RepositorioProductos) : ViewMod
         }
     }
 
+    // Muestra solo los productos de la categoria (null = todos).
     fun filtrarPorCategoria(categoria: String?) = publicar(categoria)
 
+    // Publica a la vista la lista filtrada y las categorias disponibles.
     private fun publicar(categoria: String?) {
         _estado.value = CatalogoUiState(
             productos = todos.filter { categoria == null || it.categoria == categoria },

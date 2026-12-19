@@ -40,6 +40,7 @@ class PedidosProvider : ContentProvider() {
         }
     }
 
+    // Entrega el dato de un pedido que corresponde a la columna pedida.
     private fun valor(pedido: Pedido, columna: String): Any? = when (columna) {
         "id" -> pedido.id
         "cliente" -> pedido.cliente.nombre
@@ -63,6 +64,7 @@ class PedidosProvider : ContentProvider() {
 
     override fun delete(uri: Uri, selection: String?, selectionArgs: Array<out String>?): Int = soloLectura()
 
+    // El proveedor es de solo lectura: insertar, actualizar y borrar no estan permitidos.
     private fun soloLectura(): Nothing = throw UnsupportedOperationException("Los pedidos se comparten solo para lectura.")
 
     companion object {
